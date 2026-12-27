@@ -1,0 +1,35 @@
+name: Weekly Pillow CVE Monitor
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor-pillow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check PyPI, GitHub Releases, and GHSA-rr9w-vmjp-9cg9
+        id: check
+        run: python security/monitor_pillow.py
+      - name: Create or update tracking issue if patched release is published
+        if: steps.check.outputs.candidate_available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Security: Patched Pillow ${{ steps.check.outputs.first_patched }} available for CVE-2026-137940"
+          EXISTING=$(gh issue list --state open --search "$TITLE" --json number --jq '.[0].number // empty')
+          BODY="A patched Pillow release (${{ steps.check.outputs.first_patched }}) matching PyPI (${{ steps.check.outputs.pypi_latest }}) and GitHub (${{ steps.check.outputs.gh_latest }}) is now available for CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9. Validate Python 3.12, Streamlit, and Matplotlib compatibility before updating requirements.in/requirements.txt."
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY" --label "security"
+          fi

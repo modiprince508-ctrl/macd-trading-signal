@@ -18,6 +18,7 @@ from data_fetch import (
     search_companies,
 )
 from macd_logic import calculate_macd, generate_signals, get_last_n_signals, get_latest_signal
+from upload_validation import UploadValidationError, validate_and_decode_stock_upload
 
 
 st.set_page_config(
@@ -652,7 +653,7 @@ def parse_uploaded_stock_file(uploaded_file):
     if uploaded_file is None:
         return []
 
-    raw_text = uploaded_file.getvalue().decode("utf-8", errors="ignore")
+    raw_text = validate_and_decode_stock_file(uploaded_file.name, uploaded_file.getvalue())
     if uploaded_file.name.lower().endswith(".csv"):
         try:
             from io import StringIO
@@ -1125,7 +1126,15 @@ with st.expander("MACD Signal Scanner - paste up to 250 stocks", expanded=True):
         scan_button = st.button("Scan MACD Changes", width="stretch", type="primary")
 
     pasted_symbols = parse_symbol_list(scan_text)
-    uploaded_values = parse_uploaded_stock_file(uploaded_symbols)
+    upload_error = None
+    uploaded_values = []
+    if uploaded_symbols is not None:
+        try:
+            uploaded_values = parse_uploaded_stock_file(uploaded_symbols)
+        except UploadValidationError as exc:
+            upload_error = str(exc)
+    if upload_error:
+        st.error(upload_error)
     combined_symbols = (pasted_symbols + uploaded_values)[:250]
     if combined_symbols:
         matched_preview, missing_preview = resolve_scan_symbols(combined_symbols)

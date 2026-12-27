@@ -1,0 +1,12 @@
+# Direct application dependencies for MarketDesk India (MACD Trading Signal)
+# Regenerate requirements.txt with:
+#   uv pip compile --python-version 3.12 --universal --annotation-style=line requirements.in -o requirements.txt
+
+streamlit==1.69.0
+yfinance==1.9.0
+pandas==3.1.2
+numpy==2.5.5
+plotly==7.3.0
+matplotlib==3.11.2
+smartapi-python==1.5.5
+pyotp==2.12.5

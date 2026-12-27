@@ -1,0 +1,15 @@
+{
+  "policy_version": 1,
+  "approved_unresolved_advisories": [
+    {
+      "id": "CVE-2026-137940",
+      "aliases": ["GHSA-rr9w-vmjp-9cg9"],
+      "package": "pillow",
+      "installed_version": "13.0.0",
+      "owner": "modiprince508-ctrl",
+      "reason": "Transitive dependency required by streamlit==1.69.0 and matplotlib==3.11.2. Upstream fix merged in python-pillow/Pillow#10641 (commit f1d7ae17507a9131ee5f7599dd045a6ef4d40e08), but no patched version (>13.0.0) is released on PyPI or GitHub yet (first_patched_version is null). Interim mitigation: app does not import PIL.ImageMath and server-side upload_validation.py rejects binary/TIFF/image payloads.",
+      "review_date": "2027-01-31",
+      "upstream_status": "UNRELEASED_ON_PYPI"
+    }
+  ]
+}
