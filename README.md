@@ -61,3 +61,7 @@ streamlit run app.py
 ## Deployment
 
 Hosted on Streamlit Community Cloud at [macd-trading-signal.streamlit.app](https://macd-trading-signal-rjmbmsa5g5r3xted8bszs9.streamlit.app/).
+
+## Author
+
+Built and maintained by **Prince Modi** — [Portfolio](https://princemodi.vercel.app/) · [GitHub](https://github.com/modiprince508-ctrl)
